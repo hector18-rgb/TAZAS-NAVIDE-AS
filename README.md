@@ -10,7 +10,7 @@ Dirección del sitio: https://hector18-rgb.github.io/taza-magica/
 |---|---|
 | `index.html` | Página de inicio (landing navideña con la taza 3D, el video de ejemplo, paquetes y WhatsApp) |
 | `taza.jpg` | Imagen de la taza (se ve mientras carga la 3D y al compartir el enlace) |
-| `ejemplo/` | Página que abre el QR: video sorpresa de la familia ficticia Ramírez |
+| `ejemplo/` | Página que abre el QR: video sorpresa de ejemplo (familia Ramírez) |
 | `3d/` | Taza en 3D a pantalla completa (girar, ver fotos, ver QR) |
 
 ## Agregar un cliente nuevo
@@ -20,6 +20,6 @@ Dirección del sitio: https://hector18-rgb.github.io/taza-magica/
 3. En `index.html` de esa carpeta cambia el texto "Familia Ramírez · Navidad 2026".
 4. Su QR debe apuntar a `https://hector18-rgb.github.io/taza-magica/familia-garcia/`.
 
-## Número de WhatsApp
+## WhatsApp
 
-En `index.html` busca `52XXXXXXXXXX` y cámbialo por tu número (52 + 10 dígitos, sin espacios).
+El número (55 3681 8690) está en `index.html` y en `ejemplo/index.html`. Búscalo como `525536818690` si quieres cambiarlo.
