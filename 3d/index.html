@@ -46,6 +46,7 @@ body{margin:0;background:radial-gradient(90% 70% at 50% 42%,#A12030 0%,#7E1420 5
 <a href="../ejemplo/">Ver el video que abre el QR</a>
 </div>
 
+<script src="diseno.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -87,7 +88,7 @@ const sh=new THREE.Mesh(new THREE.PlaneGeometry(1.8,1.8),new THREE.MeshBasicMate
 const key=new THREE.DirectionalLight(0xfff4e6,1.6);key.position.set(2,3,3);scene.add(key);
 scene.add(new THREE.HemisphereLight(0xffffff,0x5a1018,0.6));
 
-new THREE.ImageLoader().load('diseno.jpg',img=>{
+new THREE.ImageLoader().load(window.DISENO_URL||'diseno.jpg',img=>{
   const c=document.createElement('canvas');const w=Math.round(img.width/PRINT);const h=Math.round(img.height/0.9*0.95);
   c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#ffffff';x.fillRect(0,0,w,h);
   const y0=Math.round((h-img.height)/2),half=img.width/2;
