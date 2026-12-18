@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taza Mágica Navideña</title>
+<meta name="description" content="Tazas navideñas personalizadas con un código QR que abre un video sorpresa con fotos, música y tu mensaje.">
+<meta property="og:title" content="Taza Mágica Navideña">
+<meta property="og:description" content="Una taza con QR que abre un video sorpresa con sus fotos, su música y tu mensaje.">
+<meta property="og:image" content="https://hector18-rgb.github.io/taza-magica/taza.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Montserrat:wght@500;600;700;800&display=swap">
+<style>
+:root{--red:#7E1420;--deep:#4C0B14;--ink:#FBF5EC;--gold:#E2B867;--green:#1E4D36;--pine:#123B2A;--cream:#FBF5EC;--dark:#2A1A14}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--red);color:var(--ink);font:17px/1.55 'Cormorant Garamond',Georgia,serif;overflow-x:clip}
+a{color:inherit}
+.wrap{position:relative;max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;font:700 15px Montserrat,sans-serif;text-decoration:none}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.gold{background:var(--gold);color:var(--dark)}
+.line{border:1.5px solid rgba(251,245,236,.65);color:var(--ink)}
+h2{margin:0 0 8px;font:400 clamp(46px,8vw,72px)/1 'Great Vibes',cursive}
+.kicker{margin:0;font:700 13px Montserrat,sans-serif;letter-spacing:.14em;color:var(--gold)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(90% 80% at 72% 45%,#A82233 0%,var(--red) 50%,var(--deep) 100%)}
+.garland{position:absolute;left:0;right:0;top:0;height:130px;pointer-events:none}
+.holly{position:absolute;width:170px;pointer-events:none}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 30px;padding-top:150px;padding-bottom:40px}
+.hero .txt{flex:1 1 380px}
+.stage{flex:1 1 420px;position:relative;aspect-ratio:1/1;max-width:560px;margin:0 auto;width:100%}
+.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:28px}
+.stage img{object-fit:cover;transition:opacity .6s}
+.stage canvas{cursor:grab;touch-action:pan-y}
+.stage.ready img{opacity:0}
+.hint{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:600 13px Montserrat,sans-serif;opacity:.8;pointer-events:none}
+h1{margin:8px 0 0;font:400 clamp(64px,11vw,112px)/.92 'Great Vibes',cursive}
+.lead{margin:18px 0 24px;font-size:25px;font-weight:600;line-height:1.3;max-width:520px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.date{margin:22px 0 0;font:600 15px Montserrat,sans-serif;color:var(--gold)}
+</style>
+<header class="hero">
+<svg class="garland" viewBox="0 0 1200 130" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+<path d="M0 8Q150 70 300 20T600 20T900 20T1200 8" fill="none" stroke="#2E6B4C" stroke-width="10" stroke-linecap="round"/>
+<path d="M0 8Q150 70 300 20T600 20T900 20T1200 8" fill="none" stroke="#E2B867" stroke-width="2" stroke-dasharray="3 9"/>
+<g stroke="#E2B867" stroke-width="1.5"><line x1="150" y1="42" x2="150" y2="82"/><line x1="380" y1="24" x2="380" y2="98"/><line x1="600" y1="20" x2="600" y2="70"/><line x1="820" y1="24" x2="820" y2="98"/><line x1="1050" y1="42" x2="1050" y2="82"/></g>
+<circle cx="150" cy="96" r="15" fill="#E2B867"/><circle cx="380" cy="114" r="17" fill="#1E4D36"/><circle cx="600" cy="86" r="16" fill="#FBF5EC"/><circle cx="820" cy="114" r="17" fill="#1E4D36"/><circle cx="1050" cy="96" r="15" fill="#E2B867"/>
+<g fill="#C9A15B"><rect x="144" y="78" width="12" height="7" rx="2"/><rect x="373" y="94" width="14" height="7" rx="2"/><rect x="593" y="67" width="14" height="7" rx="2"/><rect x="813" y="94" width="14" height="7" rx="2"/><rect x="1044" y="78" width="12" height="7" rx="2"/></g>
+</svg>
+<svg class="holly" style="left:-24px;bottom:-14px" viewBox="-80 -50 160 100" aria-hidden="true"><path d="M0 0C-14-20-44-26-72-14C-60-10-58 2-48 4C-38 6-30 0-24 8C-18 14-8 10 0 0Z" fill="#1E4D36"/><path d="M0 0C14-20 44-26 72-14C60-10 58 2 48 4C38 6 30 0 24 8C18 14 8 10 0 0Z" fill="#2E6B4C"/><circle cx="-6" cy="-6" r="9" fill="#C0263A"/><circle cx="9" cy="-9" r="8" fill="#E2B867"/><circle cx="2" cy="7" r="8" fill="#8E1B22"/></svg>
+<div class="wrap">
+<div class="txt">
+<p class="kicker">EDICIÓN NAVIDAD 2026</p>
+<h1>Taza Mágica Navideña</h1>
+<p class="lead">Una taza con sus fotos y un código QR que, al escanearlo, abre un video sorpresa con su música y tu mensaje.</p>
+<div class="acts">
+<a class="btn gold" href="#video">Ver el video de ejemplo</a>
+<a class="btn line" href="3d/">Abrir la taza en 3D</a>
+</div>
+<p class="date">Pedidos hasta el 21 de diciembre · entrega antes de Nochebuena</p>
+</div>
+<div class="stage" id="stage">
+<img src="taza.jpg" alt="Taza navideña con fotos de una familia, el texto Feliz Navidad y un código QR" width="1200" height="1200">
+<p class="hint">Gírala con el dedo o el mouse</p>
+</div>
+</div>
+</header>
+
+<style>
+.vid{background:var(--pine);padding:64px 0}
+.vid .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:30px 50px}
+.vid .t{flex:1 1 340px}
+.vid .t p{font-size:22px;font-weight:600;line-height:1.35;margin:10px 0 22px;max-width:480px}
+.phone{flex:0 1 330px;margin:0 auto;padding:12px;background:var(--cream);border-radius:44px;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.phone video{display:block;width:100%;aspect-ratio:9/16;border-radius:34px;background:#2a0a10;object-fit:cover}
+.note{font:500 13px Montserrat,sans-serif;opacity:.75;margin:0}
+</style>
+<section class="vid" id="video"><div class="wrap">
+<div class="t">
+<p class="kicker">LO QUE VE QUIEN ESCANEA LA TAZA</p>
+<h2>La sorpresa</h2>
+<p>Un video con las fotos de todo su año, mes a mes, y un villancico con su nombre. Se abre en cualquier celular, sin instalar nada.</p>
+<a class="btn gold" href="ejemplo/">Abrir como lo ve el cliente</a>
+<p class="note" style="margin-top:16px">Ejemplo con la familia ficticia Ramírez, creada con IA.</p>
+</div>
+<div class="phone"><video src="ejemplo/video.mp4" poster="ejemplo/poster.jpg" controls playsinline preload="none"></video></div>
+</div></section>
+
+<style>
+.how{background:var(--cream);color:var(--dark);padding:64px 0}
+.how h2{color:var(--red)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px;margin-top:22px}
+.step{display:flex;gap:16px;align-items:flex-start}
+.step b{flex:none;width:56px;height:56px;border-radius:50%;background:var(--red);color:var(--ink);display:flex;align-items:center;justify-content:center;font:800 22px Montserrat,sans-serif;box-shadow:0 0 0 4px var(--cream),0 0 0 6px var(--gold)}
+.step p{margin:6px 0 0;font-size:22px;font-weight:600;line-height:1.25}
+</style>
+<section class="how"><div class="wrap">
+<p class="kicker" style="color:var(--green)">EN 3 PASOS</p>
+<h2>Así funciona</h2>
+<div class="steps">
+<div class="step"><b>1</b><p>Nos mandas sus fotos del año, su nombre y tu mensaje (o una nota de voz).</p></div>
+<div class="step"><b>2</b><p>Creamos su video con música navideña y diseñamos su taza con un QR único.</p></div>
+<div class="step"><b>3</b><p>Escanean la taza con el celular… y que empiece la magia.</p></div>
+</div>
+</div></section>
+
+<style>
+.packs{background:var(--green);padding:64px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px;margin-top:22px}
+.card{position:relative;background:var(--cream);color:var(--dark);border-radius:22px;padding:26px 24px}
+.card.top{outline:4px solid var(--gold)}
+.card .tag{position:absolute;top:-14px;left:24px;margin:0;padding:4px 12px;border-radius:999px;background:var(--gold);font:800 12px Montserrat,sans-serif;letter-spacing:.08em}
+.card h3{margin:0;font:800 19px Montserrat,sans-serif;color:var(--green)}
+.card p{margin:8px 0 0;font-size:21px;font-weight:600;line-height:1.3}
+</style>
+<section class="packs"><div class="wrap">
+<p class="kicker">ELIGE EL TUYO</p>
+<h2>Paquetes</h2>
+<div class="grid">
+<div class="card"><h3>Básica</h3><p>Diseño navideño con sus fotos y QR con video de fotos y música.</p></div>
+<div class="card top"><p class="tag">RECOMENDADA</p><h3>Premium</h3><p>Video con su nombre, tu mensaje o nota de voz, villancico personalizado y caja de regalo.</p></div>
+<div class="card"><h3>Familiar</h3><p>De 2 a 6 tazas, cada una con su propio video.</p></div>
+</div>
+</div></section>
+
+<style>
+.cta{position:relative;overflow:hidden;text-align:center;padding:72px 0 56px;background:radial-gradient(70% 90% at 50% 0%,#A82233,var(--red) 60%,var(--deep))}
+.cta h2{font-size:clamp(52px,9vw,84px)}
+.cta p{margin:6px 0 24px;font-size:24px;font-weight:600}
+footer{background:var(--deep);text-align:center;padding:22px 20px 28px;font:500 13px Montserrat,sans-serif;opacity:.9}
+footer strong{display:block;color:var(--gold);letter-spacing:.12em;margin-bottom:4px}
+</style>
+<section class="cta"><div class="wrap">
+<h2>Regala un recuerdo que se escucha</h2>
+<p>Cupo limitado para entregar antes de Nochebuena.</p>
+<!-- CAMBIA 52XXXXXXXXXX por tu número de WhatsApp (52 + 10 dígitos, sin espacios) -->
+<a class="btn gold" href="https://wa.me/52XXXXXXXXXX?text=Hola%2C%20quiero%20una%20Taza%20M%C3%A1gica%20Navide%C3%B1a">Pide la tuya por WhatsApp</a>
+</div></section>
+<footer><strong>TAZA MÁGICA NAVIDEÑA</strong>Las fotos de los ejemplos son de personas ficticias creadas con IA.</footer>
+
+<script>
+{
+const c=document.getElementById('snow'),x=c.getContext('2d'),rm=matchMedia('(prefers-reduced-motion: reduce)');
+let W,H,f=[],run=false;
+const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight;const n=Math.round(W*H/9000);f=Array.from({length:Math.min(n,160)},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,s:.4+Math.random()*1.2,p:Math.random()*6.28}))};
+const draw=()=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';for(const o of f){o.y+=o.s;o.p+=.01;o.x+=Math.sin(o.p)*.4;if(o.y>H+5){o.y=-5;o.x=Math.random()*W}x.beginPath();x.arc(o.x,o.y,o.r,0,6.28);x.fill()}if(run)requestAnimationFrame(draw)};
+const start=()=>{if(rm.matches){run=false;x.clearRect(0,0,W,H);return}if(!run){run=true;draw()}};
+size();addEventListener('resize',size);start();rm.addEventListener('change',()=>{run=false;start()});
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+{
+const stage=document.getElementById('stage');
+try{
+const rm=matchMedia('(prefers-reduced-motion: reduce)');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;
+stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene();const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,0.1,50);cam.position.set(0,0.95,2.75);
+const ctl=new OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;ctl.enablePan=false;ctl.enableZoom=false;ctl.minPolarAngle=1.0;ctl.maxPolarAngle=1.65;ctl.target.set(0,0.47,0);ctl.autoRotate=!rm.matches;ctl.autoRotateSpeed=2;
+const R=0.41,H=0.95,PRINT=0.776,mug=new THREE.Group();scene.add(mug);
+const glaze=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0.28,clearcoat:1,clearcoatRoughness:0.08});const sideMat=glaze.clone();
+const add=(g,m,y=0,rx=0)=>{const o=new THREE.Mesh(g,m);o.position.y=y;o.rotation.x=rx;mug.add(o);return o};
+add(new THREE.CylinderGeometry(R,R*0.985,H,128,1,true),sideMat,H/2);
+add(new THREE.CylinderGeometry(R*0.93,R*0.92,H*0.97,96,1,true),new THREE.MeshPhysicalMaterial({color:0xf2ede4,roughness:0.3,side:THREE.BackSide}),H/2+H*0.015);
+add(new THREE.TorusGeometry(R*0.965,R*0.035,16,128),glaze,H,Math.PI/2);
+add(new THREE.CircleGeometry(R*0.985,96),glaze,0.002,Math.PI/2);
+add(new THREE.CircleGeometry(R*0.93,96),new THREE.MeshStandardMaterial({color:0xe9e2d6,roughness:0.4}),0.06,-Math.PI/2);
+const hg=new THREE.Group(),hd=new THREE.Mesh(new THREE.TorusGeometry(0.25,0.048,24,64,Math.PI*1.05),glaze);hd.rotation.z=-Math.PI/2-0.025;hg.add(hd);hg.rotation.y=Math.PI/2;hg.position.set(0,H*0.52,-R*0.97);mug.add(hg);
+const sc=document.createElement('canvas');sc.width=sc.height=256;const sx=sc.getContext('2d'),gr=sx.createRadialGradient(128,128,10,128,128,128);gr.addColorStop(0,'rgba(0,0,0,.5)');gr.addColorStop(.55,'rgba(0,0,0,.18)');gr.addColorStop(1,'rgba(0,0,0,0)');sx.fillStyle=gr;sx.fillRect(0,0,256,256);
+const sh=new THREE.Mesh(new THREE.PlaneGeometry(1.15,1.15),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;scene.add(sh);
+const key=new THREE.DirectionalLight(0xfff4e6,1.6);key.position.set(2,3,3);scene.add(key);scene.add(new THREE.HemisphereLight(0xffffff,0x5a1018,0.6));
+new THREE.ImageLoader().load('3d/diseno.jpg',img=>{const c=document.createElement('canvas'),w=Math.round(img.width/PRINT),h=Math.round(img.height/0.9*0.95);c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);const y0=Math.round((h-img.height)/2),hf=img.width/2;x.drawImage(img,hf,0,hf,img.height,0,y0,hf,img.height);x.drawImage(img,0,0,hf,img.height,w-hf,y0,hf,img.height);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();sideMat.map=t;sideMat.needsUpdate=true;stage.classList.add('ready')});
+rm.addEventListener('change',e=>{ctl.autoRotate=!e.matches});
+const fit=()=>{const s=stage.clientWidth;renderer.setSize(s,s,false);cam.aspect=1;cam.updateProjectionMatrix()};
+const ro=new ResizeObserver(fit);ro.observe(stage);fit();
+let vis=true;const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io.observe(stage);
+const tick=()=>{if(vis){ctl.update();renderer.render(scene,cam)}requestAnimationFrame(tick)};tick();
+}catch(e){stage.classList.remove('ready')}
+}
+</script>
+</body>
+</html>

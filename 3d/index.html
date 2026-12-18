@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taza Mágica Navideña en 3D</title>
+<meta name="claude:search" content="Vista 3D de una taza navideña personalizada con fotos, el título Feliz Navidad y un código QR impreso. La taza gira sola y se puede arrastrar para verla por todos lados, como un mockup de producto. Incluye un enlace al video sorpresa que abre el QR.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#FBF5EC;--gold:#E2B867;--red:#7E1420}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(90% 70% at 50% 42%,#A12030 0%,#7E1420 50%,#4C0B14 100%);color:var(--ink);font:16px/1.5 Montserrat,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:fixed;inset:0;touch-action:none}
+#stage canvas{display:block;width:100%;height:100%;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+.top{position:fixed;left:0;right:0;top:0;padding:20px 20px 0;text-align:center;pointer-events:none}
+.top p{margin:0;font-weight:700;font-size:13px;letter-spacing:.14em;color:var(--gold)}
+.top h1{margin:2px 0 0;font:400 clamp(44px,9vw,72px)/1 'Great Vibes',cursive}
+#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;opacity:.85;pointer-events:none}
+</style>
+<div id="stage"></div>
+<div class="top"><p><a href="../" style="color:inherit;text-decoration:none;pointer-events:auto">← INICIO</a> · EJEMPLO · VISTA 3D</p><h1>Taza Mágica Navideña</h1></div>
+<div id="load">Cargando la taza…</div>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;padding:14px 16px 20px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.bar button,.bar a{min-height:44px;padding:10px 20px;border-radius:999px;font:600 15px Montserrat,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.bar button{background:rgba(251,245,236,.12);color:var(--ink);border:1.5px solid rgba(251,245,236,.5)}
+.bar button[aria-pressed=true]{background:var(--ink);color:#7E1420;border-color:var(--ink)}
+.bar a{background:var(--gold);color:#2A1A14;border:0}
+.bar :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hint{width:100%;text-align:center;font-size:13px;opacity:.8;margin:0}
+</style>
+<div class="bar">
+<p class="hint">Arrastra para girarla · pellizca o usa la rueda para acercar</p>
+<button id="spin" type="button" aria-pressed="true">Girar sola</button>
+<button id="front" type="button">Ver el frente</button>
+<button id="fotos" type="button">Ver las fotos</button>
+<button id="qr" type="button">Ver el QR</button>
+<a href="../ejemplo/">Ver el video que abre el QR</a>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+{
+const stage=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(32,1,0.1,50);
+const controls=new OrbitControls(cam,renderer.domElement);
+controls.enableDamping=true;controls.enablePan=false;controls.minDistance=2.2;controls.maxDistance=6;
+controls.minPolarAngle=0.55;controls.maxPolarAngle=1.75;controls.target.set(0,0.47,0);
+controls.autoRotate=!reduce.matches;controls.autoRotateSpeed=1.6;
+
+const R=0.41,H=0.95,PRINT=0.776;
+const mug=new THREE.Group();scene.add(mug);
+const glaze=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0.28,clearcoat:1,clearcoatRoughness:0.08});
+const sideMat=glaze.clone();
+const side=new THREE.Mesh(new THREE.CylinderGeometry(R,R*0.985,H,128,1,true),sideMat);side.position.y=H/2;mug.add(side);
+const inner=new THREE.Mesh(new THREE.CylinderGeometry(R*0.93,R*0.92,H*0.97,96,1,true),new THREE.MeshPhysicalMaterial({color:0xf2ede4,roughness:0.3,clearcoat:0.8,side:THREE.BackSide}));inner.position.y=H/2+H*0.015;mug.add(inner);
+const rim=new THREE.Mesh(new THREE.TorusGeometry(R*0.965,R*0.035,16,128),glaze);rim.rotation.x=Math.PI/2;rim.position.y=H;mug.add(rim);
+const bottom=new THREE.Mesh(new THREE.CircleGeometry(R*0.985,96),glaze);bottom.rotation.x=Math.PI/2;bottom.position.y=0.002;mug.add(bottom);
+const floorIn=new THREE.Mesh(new THREE.CircleGeometry(R*0.93,96),new THREE.MeshStandardMaterial({color:0xe9e2d6,roughness:0.4}));floorIn.rotation.x=-Math.PI/2;floorIn.position.y=0.06;mug.add(floorIn);
+const hg=new THREE.Group();const handle=new THREE.Mesh(new THREE.TorusGeometry(0.25,0.048,24,64,Math.PI*1.05),glaze);
+handle.rotation.z=-Math.PI/2-0.025;hg.add(handle);hg.rotation.y=Math.PI/2;hg.position.set(0,H*0.52,-R*0.97);mug.add(hg);
+
+const shadow=document.createElement('canvas');shadow.width=shadow.height=256;
+const sc=shadow.getContext('2d');const g=sc.createRadialGradient(128,128,10,128,128,128);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');sc.fillStyle=g;sc.fillRect(0,0,256,256);
+const sh=new THREE.Mesh(new THREE.PlaneGeometry(1.8,1.8),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(shadow),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=0.001;scene.add(sh);
+
+const key=new THREE.DirectionalLight(0xfff4e6,1.6);key.position.set(2,3,3);scene.add(key);
+scene.add(new THREE.HemisphereLight(0xffffff,0x5a1018,0.6));
+
+new THREE.ImageLoader().load('diseno.jpg',img=>{
+  const c=document.createElement('canvas');const w=Math.round(img.width/PRINT);const h=Math.round(img.height/0.9*0.95);
+  c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#ffffff';x.fillRect(0,0,w,h);
+  const y0=Math.round((h-img.height)/2),half=img.width/2;
+  x.drawImage(img,half,0,half,img.height,0,y0,half,img.height);
+  x.drawImage(img,0,0,half,img.height,w-half,y0,half,img.height);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();
+  sideMat.map=t;sideMat.needsUpdate=true;document.getElementById('load').remove();
+});
+
+let goal=null;
+function look(theta,dist=3.4){goal={theta,dist};controls.autoRotate=false;spin.setAttribute('aria-pressed','false')}
+const spin=document.getElementById('spin');
+spin.addEventListener('click',()=>{const on=spin.getAttribute('aria-pressed')!=='true';spin.setAttribute('aria-pressed',String(on));controls.autoRotate=on;goal=null});
+document.getElementById('front').addEventListener('click',()=>look(0));
+document.getElementById('qr').addEventListener('click',()=>look(1.75,2.6));
+document.getElementById('fotos').addEventListener('click',()=>look(-1.66,2.6));
+controls.addEventListener('start',()=>{goal=null});
+reduce.addEventListener('change',e=>{if(e.matches){controls.autoRotate=false;spin.setAttribute('aria-pressed','false')}});
+if(reduce.matches)spin.setAttribute('aria-pressed','false');
+
+function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+  const d=w/h<0.8?4.6:3.4;cam.updateProjectionMatrix();return d}
+let base=size();cam.position.set(0,1.05,base);
+const ro=new ResizeObserver(()=>{base=size()});ro.observe(stage);
+const sph=new THREE.Spherical();
+function tick(){
+  if(goal){const off=cam.position.clone().sub(controls.target);sph.setFromVector3(off);
+    let dt=goal.theta-sph.theta;dt=Math.atan2(Math.sin(dt),Math.cos(dt));
+    sph.theta+=dt*0.08;sph.radius+=(Math.max(goal.dist,base*0.7)-sph.radius)*0.08;sph.phi+=(1.38-sph.phi)*0.08;
+    cam.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(sph));if(Math.abs(dt)<0.002)goal=null}
+  controls.update();renderer.render(scene,cam);requestAnimationFrame(tick)}
+tick();
+}
+</script>
+<style>#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}</style>
+<canvas id="snow" aria-hidden="true"></canvas>
+<script>
+{
+const c=document.getElementById('snow'),x=c.getContext('2d'),rm=matchMedia('(prefers-reduced-motion: reduce)');
+let W,H,f=[],run=false;
+const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight;const n=Math.round(W*H/9000);f=Array.from({length:Math.min(n,160)},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,s:.4+Math.random()*1.2,p:Math.random()*6.28}))};
+const draw=()=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';for(const o of f){o.y+=o.s;o.p+=.01;o.x+=Math.sin(o.p)*.4;if(o.y>H+5){o.y=-5;o.x=Math.random()*W}x.beginPath();x.arc(o.x,o.y,o.r,0,6.28);x.fill()}if(run)requestAnimationFrame(draw)};
+const start=()=>{if(rm.matches){run=false;x.clearRect(0,0,W,H);return}if(!run){run=true;draw()}};
+size();addEventListener('resize',size);start();rm.addEventListener('change',()=>{run=false;start()});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu Taza Mágica</title>
+<meta name="claude:search" content="Página que abre el código QR de una taza navideña personalizada. Muestra un video sorpresa con fotos, frases y música navideña en un marco rojo con dorado y nieve. Es como una tarjeta de Navidad digital que se reproduce desde el celular.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Montserrat:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#7E1420;--ink:#FBF5EC;--gold:#E2B867;--deep:#5E0E18}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 70% at 50% 30%,#9A1C2B 0%,var(--bg) 55%,var(--deep) 100%);color:var(--ink);font:17px/1.5 'Cormorant Garamond',Georgia,serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{text-align:center;padding:28px 20px 10px}
+header p{margin:0;font:600 13px/1.4 Montserrat,sans-serif;letter-spacing:.12em;color:var(--gold)}
+h1{margin:6px 0 0;font:400 clamp(52px,14vw,76px)/1 'Great Vibes',cursive}
+header p.sub{margin:8px 0 0;font:italic 500 21px/1.3 'Cormorant Garamond',Georgia,serif;letter-spacing:0;color:var(--ink);opacity:.92}
+</style>
+<header>
+<p>Alguien te preparó una sorpresa</p>
+<h1>Tu Taza Mágica</h1>
+<p class="sub">Sube el volumen y dale play</p>
+</header>
+
+<style>
+.player{position:relative;width:min(92vw,calc(74vh * 9 / 16),420px);aspect-ratio:9/16;margin:14px auto 0;border-radius:26px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 24px 60px rgba(0,0,0,.45);background:#2a0a10}
+.player video{width:100%;height:100%;display:block;object-fit:cover}
+#play{position:absolute;inset:0;border:0;background:rgba(40,6,12,.25);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;color:var(--ink);font:700 15px Montserrat,sans-serif;letter-spacing:.08em}
+#play span.btn{width:96px;height:96px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:pulse 1.8s ease-in-out infinite}
+#play:focus-visible span.btn{outline:4px solid var(--gold);outline-offset:4px}
+@keyframes pulse{50%{transform:scale(1.07)}}
+#play[hidden]{display:none}
+</style>
+<div class="player">
+<video id="v" src="video.mp4" poster="poster.jpg" playsinline preload="metadata"></video>
+<button id="play" type="button" aria-label="Reproducir el video sorpresa"><span class="btn"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z" fill="#A3192B"/></svg></span>VER MI SORPRESA</button>
+</div>
+
+<style>
+.msg{text-align:center;padding:22px 20px 8px;max-width:520px}
+.msg b{display:block;font:400 44px/1.05 'Great Vibes',cursive}
+.msg span{font-weight:700;font-size:22px}
+.again{margin-top:14px;min-height:44px;padding:10px 22px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--ink);font:600 15px Montserrat,sans-serif;cursor:pointer}
+.again:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+footer{margin-top:auto;width:100%;text-align:center;padding:26px 20px 30px;background:rgba(0,0,0,.18);font:600 14px/1.5 Montserrat,sans-serif}
+footer strong{display:block;color:var(--gold);letter-spacing:.1em}
+footer small{display:block;font-size:13px;font-weight:500;opacity:.75;margin-top:4px}
+</style>
+<section class="msg">
+<b>Feliz Navidad</b>
+<span>Familia Ramírez · Navidad 2026</span><br>
+<button class="again" id="again" type="button">Ver otra vez</button>
+</section>
+<footer>
+<strong>TAZA MÁGICA NAVIDEÑA</strong>
+¿Quieres regalar una? <a href="../" style="color:var(--gold)">Pide la tuya aquí</a>
+<small>Video de ejemplo con personas ficticias</small>
+</footer>
+
+<script>
+{
+const v=document.getElementById('v'),b=document.getElementById('play');
+const go=()=>{v.muted=false;v.controls=true;b.hidden=true;v.play().catch(()=>{b.hidden=false})};
+b.addEventListener('click',go);
+document.getElementById('again').addEventListener('click',()=>{v.currentTime=0;go();v.scrollIntoView({behavior:'smooth',block:'center'})});
+v.addEventListener('ended',()=>{v.controls=false;b.hidden=false});
+}
+</script>
+<style>#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}</style>
+<canvas id="snow" aria-hidden="true"></canvas>
+<script>
+{
+const c=document.getElementById('snow'),x=c.getContext('2d'),rm=matchMedia('(prefers-reduced-motion: reduce)');
+let W,H,f=[],run=false;
+const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight;const n=Math.round(W*H/9000);f=Array.from({length:Math.min(n,160)},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,s:.4+Math.random()*1.2,p:Math.random()*6.28}))};
+const draw=()=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';for(const o of f){o.y+=o.s;o.p+=.01;o.x+=Math.sin(o.p)*.4;if(o.y>H+5){o.y=-5;o.x=Math.random()*W}x.beginPath();x.arc(o.x,o.y,o.r,0,6.28);x.fill()}if(run)requestAnimationFrame(draw)};
+const start=()=>{if(rm.matches){run=false;x.clearRect(0,0,W,H);return}if(!run){run=true;draw()}};
+size();addEventListener('resize',size);start();rm.addEventListener('change',()=>{run=false;start()});
+}
+</script>
+</body>
+</html>
